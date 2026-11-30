@@ -510,7 +510,7 @@ h2 {
   box-shadow: 0 20px 50px rgba(6, 57, 93, 0.08);
   border: 1px solid var(--line);
   overflow: hidden;
-  aspect-ratio: 1.05;
+  aspect-ratio: 4 / 5;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -518,8 +518,8 @@ h2 {
 .product-image img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  padding: 24px;
+  object-fit: cover;
+  padding: 0;
   transition: transform 0.5s ease;
 }
 .product-image:hover img {
@@ -1004,6 +1004,11 @@ footer {
     grid-template-columns: 1fr;
     gap: 36px;
   }
+  .product-image {
+    max-width: 440px;
+    width: 100%;
+    margin: 0 auto;
+  }
   .section-heading {
     display: block;
     margin-bottom: 30px;
@@ -1134,11 +1139,14 @@ footer {
   h3 { font-size: clamp(1.6rem, 6.8vw, 2.1rem); }
 
   .product-image {
-    aspect-ratio: 1.12;
-    max-height: 320px;
+    aspect-ratio: 4 / 5;
+    max-height: none;
+    max-width: 380px;
+    width: 100%;
+    margin: 0 auto;
     border-radius: var(--radius-md);
   }
-  .product-image img { padding: 16px; }
+  .product-image img { padding: 0; }
   .features { gap: 11px; margin: 20px 0; }
   .features { grid-template-columns: 1fr; }
   .features li { font-size: 0.94rem; padding: 18px 16px; }
@@ -1298,7 +1306,7 @@ footer {
   .app-wave i:nth-child(3n+2) { animation-delay: -.6s; }
   .app-gesture.demo-changing, .app-reply.demo-changing { animation: enter-soft .4s both; }
   .product-image img { transition: transform .7s cubic-bezier(.2,.7,.2,1); }
-  .product-image:hover img { transform: scale(1.04) rotate(-2deg); }
+  .product-image:hover img { transform: scale(1.03); }
 }
 @media (max-width: 1100px) and (min-width: 801px) {
   .hero { min-height: 760px; }
@@ -1469,75 +1477,6 @@ footer {
   }
 }
 
-/* Video Mode Switcher Pills */
-.video-switcher {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 12px;
-  margin: 30px auto 26px;
-  flex-wrap: wrap;
-}
-.video-mode-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 20px;
-  border-radius: 99px;
-  border: 1.5px solid var(--line);
-  background: #ffffff;
-  color: var(--ink);
-  font-family: inherit;
-  font-size: 0.92rem;
-  font-weight: 600;
-  cursor: pointer;
-  box-shadow: 0 2px 8px rgba(7, 50, 86, 0.04);
-  transition: all 0.25s ease;
-  -webkit-tap-highlight-color: transparent;
-}
-.video-mode-pill:hover {
-  border-color: var(--cyan);
-  box-shadow: 0 6px 18px rgba(7, 50, 86, 0.08);
-  transform: translateY(-1px);
-}
-.video-mode-pill.active {
-  background: var(--navy);
-  color: #ffffff;
-  border-color: var(--navy);
-  box-shadow: 0 8px 24px rgba(7, 22, 41, 0.22);
-}
-.video-mode-pill .pill-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #00b4d8;
-  display: inline-block;
-  transition: background 0.2s ease, transform 0.2s ease;
-}
-.video-mode-pill.active .pill-dot {
-  background: #35cff3;
-  box-shadow: 0 0 8px #35cff3;
-  transform: scale(1.15);
-}
-.video-mode-pill .pill-title {
-  font-weight: 600;
-  letter-spacing: -0.01em;
-}
-.video-mode-pill .pill-badge {
-  font-family: 'DM Mono', monospace;
-  font-size: 0.74rem;
-  font-weight: 600;
-  padding: 3px 8px;
-  border-radius: 99px;
-  background: rgba(8, 120, 148, 0.1);
-  color: #087894;
-  letter-spacing: 0.02em;
-}
-.video-mode-pill.active .pill-badge {
-  background: rgba(255, 255, 255, 0.18);
-  color: #35cff3;
-}
-
 /* Cinema Theater Stage */
 .video-cinema-stage {
   margin: 0 auto;
@@ -1561,9 +1500,6 @@ footer {
   overflow: hidden;
   position: relative;
   transition: max-width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-}
-.video-theater-frame.mode-film {
-  max-width: 100%;
 }
 .video-theater-frame.mode-demo {
   max-width: 360px;
@@ -1605,17 +1541,6 @@ footer {
   color: #ffffff;
   letter-spacing: -0.01em;
 }
-.theater-bar-center {
-  font-family: 'DM Mono', monospace;
-  font-size: 0.78rem;
-  font-weight: 500;
-  color: #35cff3;
-  background: rgba(53, 207, 243, 0.12);
-  padding: 3px 12px;
-  border-radius: 99px;
-  letter-spacing: 0.02em;
-  transition: all 0.25s ease;
-}
 .theater-bar-right {
   display: flex;
   gap: 8px;
@@ -1629,9 +1554,6 @@ footer {
   background: rgba(255, 255, 255, 0.12);
   color: #ffffff;
   font-weight: 600;
-}
-.theater-badge-dur {
-  color: #8da4bc;
 }
 
 /* Video Viewport & Player */
@@ -1770,13 +1692,15 @@ footer {
   line-height: 1.5;
 }
 
-/* Secondary button in showcase */
+/* Secondary button on light sections */
+.product .button.secondary,
 .demo-showcase .button.secondary {
   border: 1.5px solid var(--line);
   background: #ffffff;
   color: var(--ink);
   font-weight: 600;
 }
+.product .button.secondary:hover,
 .demo-showcase .button.secondary:hover {
   background: #f0f7fb;
   border-color: var(--cyan);
@@ -1898,8 +1822,5 @@ footer {
   .video-theater-frame {
     border-width: 2px;
     border-radius: 14px;
-  }
-  .video-mode-pill .pill-badge {
-    display: none;
   }
 }
